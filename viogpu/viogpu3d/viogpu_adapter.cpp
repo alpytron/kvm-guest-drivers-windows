@@ -1377,9 +1377,10 @@ NTSTATUS VioGpuAdapter::HWInit(PCM_RESOURCE_LIST pResList)
 
     // FIXME
 #if NTDDI_VERSION > NTDDI_WINBLUE
-    UINT req_size = 0x1000000;
+    /* Must hold the largest supported mode: 4K/5K at 32bpp needs >16MB. */
+    UINT req_size = 0x4000000;
 #else
-    UINT req_size = 0x800000;
+    UINT req_size = 0x4000000;
 #endif
 
     if (!IsUsePhysicalMemory() || fb_pa.QuadPart == 0 || fb_size < req_size)
